@@ -6,31 +6,31 @@
     if (name.startsWith('utm_')) destination.searchParams.set(name, value);
   }
   dialog.querySelector('[data-widget-url]').href = destination.href;
-  const area = dialog.querySelector('.gc-registration');
-  const scriptId = '7a135c4856f974647221095beb6fa847aacc6cf8';
+  const inlineFrame = document.getElementById('inline-widget');
+  const dialogFrame = dialog.querySelector('iframe');
+  const widgetUrl = new URL(destination);
+  widgetUrl.search = location.search;
+  widgetUrl.searchParams.set('id', destination.searchParams.get('id'));
+  widgetUrl.searchParams.set('ref', document.referrer);
+  widgetUrl.searchParams.set('loc', location.href);
+  const widgetKey = '7a135c4856f974647221095beb6fa847aacc6cf8';
+
+  window.addEventListener('message', event => {
+    const data = event.data;
+    if (event.origin !== widgetUrl.origin || data?.uniqName !== widgetKey) return;
+    const frame = [inlineFrame, dialogFrame].find(frame => frame.contentWindow === event.source);
+    const height = Number(data.height);
+    if (frame && Number.isFinite(height) && height > 0) {
+      frame.style.height = Math.ceil(height) + 'px';
+    }
+  });
+  document.querySelector('[data-inline-form-url]').href = destination.href;
+  inlineFrame.src = widgetUrl.href;
+
   function openForm() {
     if (dialog.open) return;
     dialog.showModal();
-    if (area.querySelector('iframe, script')) return;
-    const loaded = new MutationObserver(() => {
-      const frame = area.querySelector('iframe');
-      if (frame) {
-        frame.title = 'Регистрация на эфир Георгия Чистова';
-        loaded.disconnect();
-      }
-    });
-    loaded.observe(area, {childList:true, subtree:true});
-    const embed = document.createElement('script');
-    embed.id = scriptId;
-    embed.src = 'https://getpublish.getcourse.ru/pl/lite/widget/script?id=1692174';
-    embed.onload = () => {
-      if (embed.isConnected) document.dispatchEvent(new Event('StartWidget' + scriptId));
-    };
-    embed.onerror = () => {
-      embed.remove();
-      loaded.disconnect();
-    };
-    area.append(embed);
+    if (!dialogFrame.hasAttribute('src')) dialogFrame.src = widgetUrl.href;
   }
   for (const button of document.querySelectorAll('[data-open-registration]')) {
     button.href = destination.href;

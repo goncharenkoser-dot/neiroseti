@@ -1,0 +1,120 @@
+.event-audience, .event-speaker {
+  --card-bg: #1b1511;
+  --card-line: #443428;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--line);
+}
+.event-audience .event-kicker, .event-speaker .event-kicker {
+  color: var(--gold);
+  font-size: .95rem;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.event-audience h2, .event-speaker h2 {
+  font: 600 clamp(2rem, 4.2vw, 3.25rem)/1.12 Editorial, Georgia, serif;
+  letter-spacing: -.025em;
+  margin: .35rem 0 1.35rem;
+}
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem;
+}
+.audience-card {
+  min-width: 0;
+  padding: clamp(.9rem, 1.7vw, 1.3rem);
+  background: var(--card-bg);
+  border: 1px solid var(--card-line);
+  border-radius: 1rem;
+}
+.audience-icon {
+  display: grid;
+  place-items: center;
+  width: 3.55rem;
+  height: 3.55rem;
+  border-radius: .9rem;
+  border: 1px solid #76522c;
+  background: linear-gradient(145deg, #46301e, #2c1f16 65%, #231b16);
+}
+.audience-art { width: 74%; height: 74%; }
+.audience-art .shade { fill: #a9713c; }
+.audience-art .gold { fill: #edb35f; }
+.audience-art .paper { fill: #ffe1a7; }
+.audience-art .line { fill: none; stroke: #5e3d25; stroke-width: 1.8; }
+.audience-art .light-stroke { fill: none; stroke: #f7c67b; stroke-width: 2; }
+.audience-card h3 {
+  margin: .8rem 0 .32rem;
+  font: 600 clamp(1.22rem, 1.8vw, 1.55rem)/1.18 Editorial, Georgia, serif;
+  overflow-wrap: break-word;
+}
+.audience-card > span, .speaker-facts dd, .speaker-bio p:not(.event-kicker) {
+  color: var(--sub);
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  line-height: 1.48;
+}
+.audience-quote {
+  margin: 1rem 0 0;
+  padding: 1.2rem clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--gold);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #2a1c10, var(--card-bg) 60%);
+  color: var(--gold);
+  text-align: center;
+  text-wrap: balance;
+  font: 600 clamp(1.4rem, 3vw, 2.65rem)/1.2 Editorial, Georgia, serif;
+}
+.audience-quote b { color: var(--ink); font-weight: inherit; }
+.speaker-profile {
+  display: grid;
+  grid-template-columns: minmax(13rem, 28%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 3.65rem);
+}
+.speaker-profile figure { margin: 0; }
+.speaker-profile img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--card-line);
+  border-radius: .9rem;
+}
+.event-speaker .event-kicker { color: var(--sub); }
+.event-speaker h2 { margin: .43rem 0 .75rem; }
+.speaker-bio p:not(.event-kicker), .speaker-facts dd { line-height: 1.55; }
+.speaker-bio .speaker-quote {
+  margin: 1.2rem 0 0;
+  padding: 1.2rem 1.35rem;
+  border-left: 3px solid var(--gold);
+  background: var(--card-bg);
+  font: 600 clamp(1.15rem, 2vw, 1.55rem)/1.43 Editorial, Georgia, serif;
+}
+.speaker-facts dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: 1.45rem 0 0;
+  padding: clamp(1rem, 2.3vw, 1.5rem);
+  background: var(--card-bg);
+  border: 1px solid var(--card-line);
+  border-radius: 1rem;
+}
+.speaker-facts dt {
+  color: var(--gold);
+  font: 600 clamp(1.25rem, 2.3vw, 1.65rem)/1.3 Editorial, Georgia, serif;
+}
+.speaker-facts dd { margin: .58rem 0 0; }
+@media (max-width: 900px) {
+  .audience-grid, .speaker-facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .speaker-profile { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .speaker-profile figure { width: min(100%, 16.5rem); }
+}
+@media (max-width: 540px) {
+  .audience-grid, .speaker-facts dl { grid-template-columns: minmax(0, 1fr); }
+  .audience-card { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); align-items: start; column-gap: .85rem; row-gap: .3rem; }
+  .audience-icon { grid-row: span 2; width: 2.8rem; height: 2.8rem; border-radius: .65rem; }
+  .audience-card h3 { margin: 0; }
+  .speaker-facts dl > div + div { padding-top: 1rem; border-top: 1px solid var(--card-line); }
+}
