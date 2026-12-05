@@ -3,105 +3,106 @@
   src: url("assets/reviews/literata-semibold.ttf") format("truetype");
   font-style: normal;
   font-weight: 600;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: Reviews Plex;
   src: url("assets/reviews/plex-6llzAA.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: Reviews Plex;
   src: url("assets/reviews/plex-DV5zAA.ttf") format("truetype");
   font-style: normal;
   font-weight: 700;
-  font-display: swap;
+  font-display: optional;
 }
-.course-reviews { background: #0e0b09; color: #f5efe6; }
-.course-reviews .eyebrow { color: #f2b15b; }
-.course-reviews .eyebrow span { background-color: currentColor; }
-.course-reviews h2 { margin: 18px 0 24px; }
-.course-reviews h2 em { color: #f2b15b; }
-.rzc { position: relative; margin: 22px 0 0; }
+/* Original review images, quotations and video on a dark editorial spread. */
+.course-reviews { background: #171410; color: #f7f1e7; }
+.course-reviews .eyebrow.lg { color: #ebbd7c; }
+.course-reviews h2 { margin: 0 0 1.25rem; color: #f7f1e7; }
+.course-reviews h2 em { color: #ebbd7c; }
+.rzc { position: relative; margin-top: 1.5rem; min-width: 0; }
 .rzc-track {
   display: flex;
   align-items: stretch;
-  gap: 18px;
+  gap: clamp(.85rem, 1.7vw, 1.25rem);
+  padding: .25rem .25rem .875rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline-start: 4px;
+  scroll-padding-inline: .25rem;
   scrollbar-width: thin;
-  scrollbar-color: #68533b #231c16;
-  padding: 4px 4px 18px;
+  scrollbar-color: #aa8e6d #362d23;
 }
 .rzc-card {
-  flex: 0 0 min(90%, 460px);
-  margin: 0;
-  scroll-snap-align: start;
-  color: #1a1208;
-  background: #fff;
-  border-radius: 18px;
-  box-shadow: 0 2px 14px rgb(0 0 0 / 12%);
   display: flex;
+  flex: 0 0 min(87%, 28rem);
   flex-direction: column;
+  min-width: 0;
+  margin: 0;
   overflow: hidden;
+  scroll-snap-align: start;
+  border: 1px solid #d6c9b9;
+  border-radius: .625rem;
+  background: #fffaf3;
+  color: #231d18;
 }
-.rzc-media { padding: 12px; background: #f3efe7; }
-.rzc-media img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.rzc-media { background: #f2eade; padding: .625rem; }
+.rzc-media img { display: block; width: 100%; height: auto; border-radius: .25rem; }
 .rzc-video video {
   display: block;
   width: 100%;
-  aspect-ratio: 9/13;
-  max-height: 460px;
+  aspect-ratio: 9 / 13;
+  max-height: 28.75rem;
   object-fit: cover;
-  border-radius: 10px;
-  background: #000;
+  border-radius: .25rem;
+  background: #171410;
+  color-scheme: dark;
 }
-.rzc-text { padding: 22px 22px 18px; background: #1c1917; color: #e7e2d8; flex: 1 0 auto; }
-.rzc-text p { margin: 0; font: 400 18px/1.5 "Reviews Plex", Arial, sans-serif; }
+.rzc-text { flex: 1 0 auto; padding: 1.25rem; background: #27231f; color: #f7f1e7; }
+.rzc-text p { margin: 0; font: 400 1.0625rem/1.58 "Reviews Plex", Arial, sans-serif; }
 .rzc-facsimile img { border-radius: 0; }
-.rzc-card figcaption { padding: 18px 20px 22px; margin-top: auto; }
-.rzc-card .rzc-q { margin: 0 0 12px; font: 600 24px/1.3 "Reviews Literata", Georgia, serif; color: #1a1208; }
-.rzc-q mark { background: none; color: #c8321e; text-decoration: underline; text-decoration-color: #c8321e; text-decoration-thickness: 3px; text-underline-offset: 4px; }
-.rzc-card .rzc-who { margin: 0; font: 400 17px/1.45 "Reviews Plex", Arial, sans-serif; color: #6b6660; }
-.rzc-who b { color: #1a1208; font-weight: 700; }
+.rzc-card figcaption { padding: 1.1rem 1.25rem 1.35rem; }
+.rzc-card .rzc-q { margin: 0 0 .75rem; color: #231d18; font: 600 clamp(1.25rem, 1.9vw, 1.5rem)/1.34 "Reviews Literata", Georgia, serif; }
+.rzc-q mark { background: transparent; color: #9c3025; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+.rzc-card .rzc-who { margin: 0; color: #5e534a; font: 400 1rem/1.5 "Reviews Plex", Arial, sans-serif; }
+.rzc-who b { color: #231d18; font-weight: 700; }
 .rzc-btn {
   position: absolute;
-  top: 42%;
   z-index: 1;
+  top: 42%;
   display: grid;
   place-items: center;
-  width: 46px; height: 46px;
-  border-radius: 50%; border: 0;
-  background: #f2b15b; color: #1a1208;
+  border: 1px solid #6a4523;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: #f0bf79;
+  color: #231d18;
   font: 30px/1 Arial, sans-serif;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
 }
-.rzc-prev { left: -10px; }
-.rzc-next { right: -10px; }
-.rzc-btn:hover { background: #ffd08b; }
-.rzc-status {
-  position: absolute;
-  width: 1px; height: 1px;
-  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+.rzc-btn[hidden] { display: none; }
+.rzc-btn:hover { background: #ffda9d; }
+.rzc-prev { left: -.7rem; }
+.rzc-next { right: -.7rem; }
+.rzc-status { display: block; margin: .25rem .25rem 0; color: #e0d1bf; font: 400 .9375rem/1.45 "Reviews Plex", Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.rzc-status:empty { display: none; }
+.rzc :focus-visible { outline: 3px solid #ffe2a8; outline-offset: 3px; }
+.rzc video:focus-visible { outline-color: #963326; }
+@media (max-width: 44rem) {
+  .rzc { display: flex; flex-direction: column; gap: .6rem; }
+  .rzc-btn { top: 0; bottom: auto; }
+  .rzc-track { align-items: flex-start; }
+  .rzc-prev { left: .25rem; }
+  .rzc-next { right: auto; left: 3.75rem; }
+  .rzc-status { order: -1; display: flex; justify-content: flex-end; align-items: center; padding-inline-start: 7.25rem; min-height: 48px; margin-block: 0; }
+  .rzc-status:empty { display: none; }
 }
-@media (max-width: 640px) {
-  .rzc { padding-bottom: 52px; }
-  .rzc-btn { top: auto; bottom: 0; }
-  .rzc-prev { left: 0; }
-  .rzc-next { right: auto; left: 56px; }
-  .rzc-card .rzc-q { font-size: 21px; }
-  .rzc-card .rzc-who { font-size: 16px; }
+@media (prefers-reduced-motion: reduce) {
+  .rzc-track { scroll-behavior: auto; }
 }
-
-.course-reviews { padding: clamp(40px,6vw,64px) 0; }
-.course-reviews *, .course-reviews *::before, .course-reviews *::after { box-sizing: border-box; }
-.course-reviews > .wrap { width:100%; max-width:1120px; margin:0 auto; padding:0 clamp(16px,2.4vw,24px); }
-.course-reviews .eyebrow.lg { margin:0; color:#f2b15b; font:700 clamp(16px,1.55vw,20px)/1.3 "Reviews Plex",Arial,sans-serif; text-transform:uppercase; letter-spacing:.09em; }
-.course-reviews h2 { color:#f5efe6; font:600 clamp(24px,4.2vw,36px)/1.15 "Reviews Literata",Georgia,serif; text-align:left; }
-.course-reviews h2 em { font-style:italic; }
-.course-reviews .rzc-btn[hidden] { display:none; }
