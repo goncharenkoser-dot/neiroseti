@@ -1,24 +1,3 @@
-@font-face {
-  font-family: Reviews Literata;
-  src: url("assets/reviews/literata-semibold.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 600;
-  font-display: optional;
-}
-@font-face {
-  font-family: Reviews Plex;
-  src: url("assets/reviews/plex-6llzAA.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: optional;
-}
-@font-face {
-  font-family: Reviews Plex;
-  src: url("assets/reviews/plex-DV5zAA.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 700;
-  font-display: optional;
-}
 /* Original review images, quotations and video on a dark editorial spread. */
 .course-reviews { background: #171410; color: #f7f1e7; }
 .course-reviews .eyebrow.lg { color: #ebbd7c; }
@@ -63,12 +42,12 @@
   color-scheme: dark;
 }
 .rzc-text { flex: 1 0 auto; padding: 1.25rem; background: #27231f; color: #f7f1e7; }
-.rzc-text p { margin: 0; font: 400 1.0625rem/1.58 "Reviews Plex", Arial, sans-serif; }
+.rzc-text p { margin: 0; font: 400 1.0625rem/1.58 "IBM Plex Sans", Arial, sans-serif; }
 .rzc-facsimile img { border-radius: 0; }
 .rzc-card figcaption { padding: 1.1rem 1.25rem 1.35rem; }
-.rzc-card .rzc-q { margin: 0 0 .75rem; color: #231d18; font: 600 clamp(1.25rem, 1.9vw, 1.5rem)/1.34 "Reviews Literata", Georgia, serif; }
+.rzc-card .rzc-q { margin: 0 0 .75rem; color: #231d18; font: 600 clamp(1.25rem, 1.9vw, 1.5rem)/1.34 Literata, Georgia, serif; }
 .rzc-q mark { background: transparent; color: #9c3025; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
-.rzc-card .rzc-who { margin: 0; color: #5e534a; font: 400 1rem/1.5 "Reviews Plex", Arial, sans-serif; }
+.rzc-card .rzc-who { margin: 0; color: #5e534a; font: 400 1rem/1.5 "IBM Plex Sans", Arial, sans-serif; }
 .rzc-who b { color: #231d18; font-weight: 700; }
 .rzc-btn {
   position: absolute;
@@ -90,7 +69,7 @@
 .rzc-btn:hover { background: #ffda9d; }
 .rzc-prev { left: -.7rem; }
 .rzc-next { right: -.7rem; }
-.rzc-status { display: block; margin: .25rem .25rem 0; color: #e0d1bf; font: 400 .9375rem/1.45 "Reviews Plex", Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.rzc-status { display: block; margin: .25rem .25rem 0; color: #e0d1bf; font: 400 .9375rem/1.45 "IBM Plex Sans", Arial, sans-serif; font-variant-numeric: tabular-nums; }
 .rzc-status:empty { display: none; }
 .rzc :focus-visible { outline: 3px solid #ffe2a8; outline-offset: 3px; }
 .rzc video:focus-visible { outline-color: #963326; }
