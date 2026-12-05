@@ -81,7 +81,7 @@ button { font: inherit; cursor: pointer; }
 .speaker p:not(.eyebrow) { margin-top: 16px; }
 .speaker blockquote { max-width: 42ch; border-left: 3px solid var(--action); padding-left: 16px; margin-top: 24px; font: 600 var(--lead)/1.43 var(--serif); }
 .books { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
-.books img { width: 36px; height: auto; }
+.books img { width: clamp(54px, 6vw, 84px); height: auto; flex: none; }
 .books span { margin-left: 4px; color: var(--muted); font-size: var(--small); }
 .sub { margin-block: 12px; max-width: 62ch; }
 .rd-doc, .rd-log { min-width: 0; }
@@ -90,6 +90,8 @@ button { font: inherit; cursor: pointer; }
 .gift { border-top: 1px solid var(--line); padding-top: 16px; }
 .gift p { margin-top: 8px; }
 .gift a, dialog .direct { min-height: 44px; display: inline-flex; align-items: center; }
+.gift a { gap: 8px; }
+.ui-icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 #faq .wrap { max-width: 64rem; }
 details { border-bottom: 1px solid var(--line); }
 details:first-of-type { margin-top: 24px; border-top: 1px solid var(--line); }
@@ -109,10 +111,49 @@ dialog { background: var(--bg); border: 1px solid var(--line); border-top: 3px s
 dialog::backdrop { background: rgb(32 29 27 / 72%); }
 dialog h2 { font-size: var(--lead); padding-right: 32px; }
 dialog .eyebrow { padding-right: 32px; }
-dialog .exit { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); font-size: var(--lead); }
+dialog .exit { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); }
 dialog iframe { display: block; width: 100%; min-height: 25.5rem; border: 0; margin-top: 12px; background: white; }
 dialog .direct { margin-top: 8px; font-size: var(--small); }
 html:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) and (overlay: auto) {
+    #registration {
+      opacity: 0;
+      transform: scale(.96);
+      transition: opacity 150ms, transform 150ms, display 150ms allow-discrete, overlay 150ms allow-discrete;
+      transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+    }
+    #registration[open] { opacity: 1; transform: scale(1); transition-duration: 250ms; }
+    #registration::backdrop {
+      opacity: 0;
+      transition: opacity 150ms ease-out, display 150ms allow-discrete, overlay 150ms allow-discrete;
+    }
+    #registration[open]::backdrop { opacity: 1; transition-duration: 250ms; }
+    @starting-style {
+      #registration[open] { opacity: 0; transform: scale(.96); }
+      #registration[open]::backdrop { opacity: 0; }
+    }
+  }
+}
+
+@media (min-width: 48rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 48%) {
+    .books { view-timeline-name: --book-covers; }
+    .books img {
+      --cover-angle: -22deg;
+      --cover-tilt: -2deg;
+      animation: open-cover auto linear both;
+      animation-timeline: --book-covers;
+      animation-range: entry 0% cover 48%;
+    }
+    .books img:nth-of-type(2) { --cover-angle: 18deg; --cover-tilt: 2deg; }
+    @keyframes open-cover {
+      from { transform: perspective(32rem) rotateY(var(--cover-angle)) rotateZ(var(--cover-tilt)); }
+      to { transform: none; }
+    }
+  }
+}
 
 @media (max-width: 50rem) {
   .hero-grid { grid-template-columns: 1.22fr .78fr; gap: 24px; }
