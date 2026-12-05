@@ -1,29 +1,74 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Спасибо за регистрацию · Эфиры 9 и 10 декабря · GetPublishED</title>
-<link rel="preload" href="assets/reviews/literata-semibold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/reviews/plex-6llzAA.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="site.css?v=dec-motion-1"><link rel="stylesheet" href="reviews.css?v=c4ece61">
-</head><body>
-<header id="top" class="wrap masthead"><strong class="brand">GetPublish<span>ED</span></strong><a href="./#program">Программа эфиров</a></header>
-<main><section class="thanks-lead"><div class="wrap">
-<p class="date">9 и 10 декабря 2026 · 19:00 МСК</p>
-<h1>Спасибо за регистрацию!</h1><p class="hero-sub">Вы зарегистрированы на два эфира о нейросетях и выходе со своей книгой на рынок США.</p>
-</div></section>
-<section class="what ruled"><div class="wrap"><h2>Присоединяйтесь к чату эфиров</h2><p class="sub">Выберите удобный мессенджер, чтобы следить за объявлениями организаторов.</p>
-<div class="actions"><a class="btn" href="https://t.me/+5H-cH5b0RDI3Njgy" target="_blank" rel="noopener">Перейти в Telegram</a>
-<a class="btn" href="https://max.ru/join/DG2Z1bpKVAjLFg3YimuGAx6D2LBT1zljMjVia3ZqwRE" target="_blank" rel="noopener">Перейти в MAX</a></div>
-</div></section>
-<section class="what"><div class="wrap"><p class="eyebrow">Материалы участника</p><h2>Заберите два PDF-гида</h2>
-<div class="gifts">
-  <article class="gift"><h3>30 задач, которые можно поручить ИИ</h3>
-    <p><a href="pdf/30-zadach-dlya-neirosetey.pdf"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать гид с примерами</a></p>
-  </article>
-  <article class="gift"><h3>Какая нейросеть подойдёт именно мне?</h3>
-    <p><a href="pdf/karta-neirosetey-osen-2026.pdf"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать сравнительную таблицу</a></p>
-  </article>
-</div>
-</div></section></main>
-<footer><div class="wrap foot-row"><b>GetPublishED</b><a href="./#program">Программа эфиров</a></div></footer>
-</body></html>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+  :root{--bg:#0E0B09;--panel:#1A1410;--panel2:#221A14;--line:#3A2E24;--ink:#F5EFE6;--muted:#CDBFA9;--accent:#F2B15B;--accent-ink:#1A1208;--red:#E02424}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{background:radial-gradient(900px 600px at 80% 0%,#4a2a10 0%,#22150c 45%,#0E0B09 100%);color:var(--ink);font:15px/1.45 "IBM Plex Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px))}
+  .wrap{max-width:960px;margin:0 auto;display:grid;gap:12px}
+  .eyebrow{font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-size:11px}
+  h1{font-family:Literata,Georgia,serif;font-weight:700;font-size:clamp(24px,6.4vw,34px);line-height:1.12;margin-top:6px;text-wrap:balance}
+  h1 b{color:var(--accent);font-weight:700}
+  .gifts{display:grid;gap:8px;margin-top:10px}
+  .g{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+  a.g{color:inherit;text-decoration:none}
+  .g .download{display:block;color:var(--accent);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;margin-top:3px}
+  .gift-intro{margin-top:12px;color:var(--muted)}
+  a.g:hover{border-color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .g svg{width:44px;height:44px}
+  .g b{font-size:14px;line-height:1.3;font-weight:600}
+  .box{background:linear-gradient(135deg,#2a1c10,#1A1410 60%);border:1px solid var(--accent);border-radius:16px;padding:16px 14px}
+  .box h2{font-family:Literata,Georgia,serif;font-weight:700;font-size:21px;line-height:1.2;text-wrap:balance}
+  .box h2 b{color:var(--accent)}
+  .btns{display:grid;gap:8px;margin-top:12px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:#fff;font-weight:700;font-size:17px;padding:15px 18px;border-radius:12px;text-decoration:none;box-shadow:0 10px 26px rgba(224,36,36,.32)}
+  .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
+  .btn svg{width:22px;height:22px;flex:0 0 22px}
+  .box ul{list-style:none;margin-top:12px;display:grid;gap:5px;color:var(--muted);font-size:14px}
+  .box li{padding-left:16px;position:relative}
+  .box li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .dates{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+  .dates b{color:var(--ink);font-weight:600}
+  @media (min-width:761px){
+    body{padding:34px 24px;display:flex;align-items:center;justify-content:center}
+    .wrap{grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+    h1{font-size:38px}
+    .g b{font-size:15px}
+    .box{padding:24px 24px 22px}
+    .box h2{font-size:24px}
+    .btn{font-size:17px}
+    .dates{grid-column:1/-1;font-size:14px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div>
+    <div class="eyebrow">Вы зарегистрированы · 9 и 10 декабря · 19:00 МСК</div>
+    <h1>Спасибо за <b>регистрацию!</b></h1>
+    <p class="gift-intro">Скачайте два PDF‑гайда участника.</p>
+    <div class="gifts">
+      <a class="g" download href="pdf/30-zadach-dlya-neirosetey.pdf"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7CF8A"/><stop offset="1" stop-color="#D98A2B"/></linearGradient></defs><rect x="12" y="8" width="38" height="48" rx="6" fill="url(#g1)"/><rect x="17" y="13" width="28" height="38" rx="3" fill="#1A1410"/><path d="M22 23l3 3 6-6M22 33l3 3 6-6M22 43l3 3 6-6" fill="none" stroke="#F2B15B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 21h8M34 31h8M34 41h8" stroke="#8E7B64" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="48" r="11" fill="#E02424"/><text x="50" y="52" text-anchor="middle" font-family="IBM Plex Sans,Arial,sans-serif" font-weight="700" font-size="11" fill="#fff">30</text></svg><span><b>«Топ‑30 писательских, житейских и рабочих задач, которые уже можно отдать ИИ»</b><span class="download">Скачать PDF</span></span></a>
+      <a class="g" download href="pdf/karta-neirosetey-osen-2026.pdf"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7CF8A"/><stop offset="1" stop-color="#D98A2B"/></linearGradient></defs><rect x="8" y="10" width="48" height="44" rx="6" fill="url(#g2)"/><rect x="13" y="15" width="38" height="34" rx="3" fill="#1A1410"/><path d="M13 26h38M13 37h38M26 15v34M39 15v34" stroke="#5C4A33" stroke-width="1.6"/><rect x="27" y="27" width="11" height="9" fill="#F2B15B"/><path d="M16 20h7M29 20h7M42 20h6" stroke="#8E7B64" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="48" r="11" fill="#E02424"/><text x="50" y="52" text-anchor="middle" font-family="IBM Plex Sans,Arial,sans-serif" font-weight="700" font-size="9" fill="#fff">PDF</text></svg><span><b>«Какая нейросеть подойдёт именно мне? Таблица сравнения под ваши задачи»</b><span class="download">Скачать PDF</span></span></a>
+    </div>
+  </div>
+  <div class="box">
+    <h2>Присоединяйтесь к чату эфиров <b>в Telegram или MAX</b></h2>
+    <div class="btns">
+      <a class="btn" href="https://t.me/+5H-cH5b0RDI3Njgy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 3.4L2.9 10.6c-1 .4-1 1.4-.2 1.7l4.7 1.5 1.8 5.6c.2.6.9.8 1.4.4l2.6-2.1 4.9 3.6c.9.5 1.5.2 1.7-.8L22.9 4.9c.3-1.1-.3-1.8-1.3-1.5zM9.4 13.4l8.9-5.6c.4-.2.8.3.5.6l-7.3 6.6-.3 3-1.8-4.6z"/></svg>Перейти в чат в Telegram</a>
+      <a class="btn alt" href="https://max.ru/join/DG2Z1bpKVAjLFg3YimuGAx6D2LBT1zljMjVia3ZqwRE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Перейти в чат в MAX</a>
+    </div>
+    <ul><li>В чате можно следить за объявлениями организаторов и обсуждать эфиры с другими участниками.</li></ul>
+  </div>
+  <div class="dates"><span><b>Среда, 9 декабря</b> — Нейросети — взгляд в будущее</span><span><b>Четверг, 10 декабря</b> — Продолжение разговора о нейросетях и выход на рынок США со своей книгой</span><span>Оба эфира начинаются в 19:00 МСК.</span></div>
+</main>
+</body>
+</html>
