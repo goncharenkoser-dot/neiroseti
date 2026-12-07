@@ -10,15 +10,36 @@
 <meta property="og:title" content="Нейросети 2027 и выход со своей книгой на рынок США · Эфиры 9 и 10 декабря">
 <meta property="og:description" content="Георгий Чистов об итогах 2026 года, будущем нейросетей и выходе со своей книгой на рынок США. Оба вечера в 19:00 МСК, бесплатно.">
 <meta property="og:image" content="https://neiroseti.getpublish-io.ru/img/author.jpg">
+<link rel="preconnect" href="https://getpublish.getcourse.ru">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css?v=marafon-dec1">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css?v=early-form-2">
 <link rel="stylesheet" href="reviews.css?v=marafon-dec1">
 <script defer src="reader.js?v=c4ece61"></script>
 <script defer src="reviews.js?v=c4ece61"></script>
-<script defer src="registration.js?v=c4ece61"></script>
+<script defer src="registration.js?v=early-form-2"></script>
 <link rel="stylesheet" href="winter.css?v=mobile-reg">
 </head><body>
+<dialog class="dlg" id="registration" aria-labelledby="registration-title">
+  <button class="close exit" type="button" aria-label="Закрыть форму">×</button>
+  <div class="eyebrow">9 и 10 декабря · 19:00 МСК</div>
+  <h2 id="registration-title">Регистрация на оба эфира</h2>
+  <p>Участие бесплатное. Достаточно заполнить форму один раз. После регистрации вы получите ссылки на чаты участников.</p>
+  <div class="gc-embed"><iframe loading="eager" title="Форма регистрации GetCourse на эфиры 9 и 10 декабря" name="getpublish-december-registration"></iframe></div>
+</dialog>
+<script>
+(() => {
+  const frame = document.querySelector('#registration iframe');
+  const url = new URL('https://getpublish.getcourse.ru/pl/lite/widget/widget?id=1696939');
+  for (const [key, value] of new URLSearchParams(location.search)) {
+    if (key.startsWith('utm_')) url.searchParams.set(key, value);
+  }
+  url.searchParams.set('loc', location.href);
+  url.searchParams.set('ref', document.referrer);
+  frame.addEventListener('load', () => { frame.dataset.loaded = '1'; });
+  frame.src = url.href;
+})();
+</script>
 <a class="skip" href="#program">Перейти к программе</a>
 <section class="hero" id="top"><div class="snowfall" aria-hidden="true"><i style="--inset:10%;--delay:-4s;--size:14px">❄︎</i><i style="--inset:64%;--delay:-13s;--size:10px">❄︎</i><i style="--inset:35%;--delay:-20s;--size:12px">❄︎</i><i style="--inset:30%;--delay:-8s;--size:12px">❄︎</i><i style="--inset:72%;--delay:-17s;--size:14px">❄︎</i><i style="--inset:8%;--delay:-1s;--size:10px">❄︎</i></div>
   <div class="wrap">
@@ -308,13 +329,5 @@
 </footer>
 
 <div class="stick sticky"><a class="btn" href="https://getpublish.getcourse.ru/pl/lite/widget/widget?id=1696939" data-register>Зарегистрироваться на эфиры</a></div>
-<dialog class="dlg" id="registration" aria-labelledby="registration-title">
-  <button class="close exit" type="button" aria-label="Закрыть форму">×</button>
-  <div class="eyebrow">9 и 10 декабря · 19:00 МСК</div>
-  <h2 id="registration-title">Регистрация на оба эфира</h2>
-  <p>Участие бесплатное. Достаточно заполнить форму один раз. После регистрации вы получите ссылки на чаты участников.</p>
-  <p data-form-status role="status" hidden></p>
-  <div class="gc-embed"><iframe title="Форма регистрации GetCourse на эфиры 9 и 10 декабря" name="getpublish-december-registration"></iframe></div>
-  <a class="direct" href="https://getpublish.getcourse.ru/pl/lite/widget/widget?id=1696939" target="_blank" rel="noopener">Открыть форму отдельно</a>
-</dialog>
+
 </body></html>

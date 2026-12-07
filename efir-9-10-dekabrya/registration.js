@@ -3,20 +3,19 @@
   const links = document.querySelectorAll('[data-register]');
   if (!dialog || !links.length) return;
 
-  const fallback = dialog.querySelector('.direct');
-  const url = new URL(fallback.href);
-  const query = new URLSearchParams(location.search);
-  for (const [name, value] of query) {
-    if (name.startsWith('utm_')) url.searchParams.set(name, value);
-  }
-  fallback.href = url.href;
   const frame = dialog.querySelector('iframe');
-  const status = dialog.querySelector('[data-form-status]');
+  const url = new URL(links[0].href);
+  const query = new URLSearchParams(location.search);
+  for (const [key, value] of query) {
+    if (key.startsWith('utm_')) url.searchParams.set(key, value);
+  }
   const sticky = document.querySelector('.sticky');
   const end = document.querySelector('#reg');
   const hero = document.querySelector('#hero-reg');
   let trigger;
-  let slowLoad;
+  let ready = frame.dataset.loaded === '1';
+  let pending;
+  let previousLabel;
 
   function updateSticky() {
     const show = hero.getBoundingClientRect().bottom < 0 && end.getBoundingClientRect().top > window.innerHeight;
@@ -24,28 +23,30 @@
   }
   function openForm(opener) {
     if (typeof dialog.showModal !== 'function') { location.assign(url.href); return; }
+    if (!ready) {
+      if (!pending) {
+        pending = opener || hero;
+        previousLabel = pending.textContent;
+        pending.textContent = 'Открываем форму…';
+        pending.setAttribute('aria-busy', 'true');
+      }
+      return;
+    }
     trigger = opener || hero;
     if (!dialog.open) dialog.showModal();
     updateSticky();
-    if (!frame.hasAttribute('src')) {
-      status.hidden = false;
-      status.textContent = 'Загружаем форму GetCourse…';
-      slowLoad = window.setTimeout(() => {
-        status.textContent = 'Форма загружается дольше обычного. Можно открыть её по ссылке ниже.';
-      }, 8000);
-      const embed = new URL(url);
-      embed.searchParams.set('ref', document.referrer);
-      embed.searchParams.set('loc', location.href);
-      frame.src = embed.href;
-    }
   }
   function formLoaded() {
-    window.clearTimeout(slowLoad);
-    status.hidden = true;
+    ready = true;
+    if (pending) {
+      const opener = pending;
+      pending = null;
+      opener.textContent = previousLabel;
+      opener.removeAttribute('aria-busy');
+      openForm(opener);
+    }
   }
-  frame.addEventListener('load', () => {
-    if (frame.hasAttribute('src')) formLoaded();
-  });
+  frame.addEventListener('load', formLoaded);
   for (const link of links) {
     link.href = url.href;
     link.addEventListener('click', event => {
