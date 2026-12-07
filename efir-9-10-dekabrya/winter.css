@@ -34,9 +34,22 @@
 .course-reviews h2 {color:var(--ink)}
 .course-reviews .eyebrow.lg,.course-reviews h2 em,.course-reviews .rzc-status {color:var(--accent)}
 #ai-at-work .cards {grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+/* Две узкие полосы в полях, за пределами контента. */
 .snowfall {position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.snowfall i {position:absolute;left:var(--x);top:-30px;font:normal var(--size)/1 Georgia,serif;color:#598a79;animation:snowfall 3.8s var(--delay) ease-in both}
-@keyframes snowfall {from{transform:translate(0,0);opacity:0}20%{opacity:.55}to{transform:translate(24px,82vh) rotate(110deg);opacity:0}}
+.snowfall i {position:absolute;top:0;width:var(--size);font:normal var(--size)/1 Georgia,serif;color:#a27a36;animation:snowfall 23s linear var(--delay) infinite}
+.snowfall i:nth-child(-n+3) {left:min(var(--inset),max(2px,calc((100% - 1120px) / 2 * .7)))}
+.snowfall i:nth-child(n+4) {right:min(var(--inset),max(2px,calc((100% - 1120px) / 2 * .7)))}
+@supports (width:1cqw) {
+ .snowfall {container-type:inline-size}
+ .snowfall i {--rail:clamp(0px,calc(50cqw - 560px),160px)}
+ .snowfall i:nth-child(-n+3) {left:calc(2px + var(--rail) * var(--lane))}
+ .snowfall i:nth-child(n+4) {right:calc(2px + var(--rail) * var(--lane))}
+ .snowfall i:nth-child(3n+1){--lane:.18}
+ .snowfall i:nth-child(3n+2){--lane:.85}
+ .snowfall i:nth-child(3n){--lane:.52}
+}
+@keyframes snowfall {0%{top:-1em;opacity:0}10%,88%{opacity:.68}100%{top:100%;opacity:0}}
+@media(max-width:860px){.snowfall i{font-size:10px;width:10px}.snowfall i:nth-child(3n){display:none}}
 @media(prefers-reduced-motion:reduce){.snowfall{display:none}}
 #who .audience-art { display: block; width: 41px; height: 41px; }
 #who .audience-art .shade { fill: #a9713c; }
@@ -62,7 +75,6 @@
 .hero .photo,.hero .mphoto {border:1px solid #ad9474;box-shadow:0 12px 30px #10241d5c}
 .hero .photo {border-radius:16px}
 .hero .photo img:first-child {object-position:center 12%}
-.hero .snowfall i {color:#fff3dd}
 .btn {background:#9e392c;color:white;box-shadow:0 5px 16px #66332430}
 .btn:focus-visible {outline:3px solid #ba7933;outline-offset:3px}
 #project-agents,#who {background:#efeadd}
@@ -101,7 +113,6 @@
 .hero .promise {background:#fffaf0;border-color:#c8b994}
 .hero .host-caption {color:#304a3c}
 .hero .photo {outline:1px solid #bba67e;outline-offset:3px;box-shadow:0 6px 18px #50452924}
-.hero .snowfall i {color:#9e8251}
 .card-corners {position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .card-corners::before,.card-corners::after {content:"";position:absolute;width:clamp(96px,15vw,265px);aspect-ratio:4/3;background:url("assets/holiday-botanical.webp") left top/contain no-repeat;top:0;left:0}
 .card-corners::after {left:auto;top:auto;bottom:0;right:0;transform:rotate(180deg)}
