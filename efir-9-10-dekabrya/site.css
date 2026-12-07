@@ -550,7 +550,13 @@ html:has(#registration[open]) { overflow: hidden; }
 #registration { position: fixed; inset: auto 0 0; max-width: 100%; margin: 0 auto; transform: none; color: var(--ink); }
 #registration::backdrop { background: rgba(8,5,3,.74); }
 #registration .gc-embed iframe { width: 100%; border: 0; background: white; }
-#registration:not([open]) { display: block; visibility: hidden; pointer-events: none; position: absolute; top: 0; bottom: auto; }
+#registration:not([open]) { display: none; }
+.event-signup { display:grid; gap:12px; margin-top:16px; }
+.event-signup label { display:grid; gap:4px; color:var(--ink); font-size:16px; }
+.event-signup input:not([type=checkbox]):not([type=hidden]) { box-sizing:border-box; width:100%; min-height:44px; padding:8px 12px; font:inherit; border:1px solid #8e8879; border-radius:8px; background:white; color:#213c31; }
+.event-signup .signup-consent { grid-template-columns:auto 1fr; align-items:start; gap:9px; font-size:14px; }
+.signup-consent input { margin-top:4px; }
+.event-signup .btn { width:100%; padding:14px 12px; }
 @media (min-width:861px) { #registration { inset: 0; margin: auto; } }
 @media (prefers-reduced-motion:reduce) {
   #reader .rd-text, #reader .rd-log li, #reader .rd-text mark { transition: none; }

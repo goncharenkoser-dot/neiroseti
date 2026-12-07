@@ -13,11 +13,11 @@
 <link rel="preconnect" href="https://getpublish.getcourse.ru">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css?v=early-form-2">
+<link rel="stylesheet" href="site.css?v=native-form-3">
 <link rel="stylesheet" href="reviews.css?v=marafon-dec1">
 <script defer src="reader.js?v=c4ece61"></script>
 <script defer src="reviews.js?v=c4ece61"></script>
-<script defer src="registration.js?v=early-form-2"></script>
+<script defer src="registration.js?v=native-form-3"></script>
 <link rel="stylesheet" href="winter.css?v=mobile-reg">
 </head><body>
 <dialog class="dlg" id="registration" aria-labelledby="registration-title">
@@ -25,21 +25,21 @@
   <div class="eyebrow">9 и 10 декабря · 19:00 МСК</div>
   <h2 id="registration-title">Регистрация на оба эфира</h2>
   <p>Участие бесплатное. Достаточно заполнить форму один раз. После регистрации вы получите ссылки на чаты участников.</p>
-  <div class="gc-embed"><iframe loading="eager" title="Форма регистрации GetCourse на эфиры 9 и 10 декабря" name="getpublish-december-registration"></iframe></div>
+  <form class="event-signup" method="post" action="https://getpublish.getcourse.ru/pl/lite/block-public/process-html?id=2266814779">
+    <label>Имя<input name="formParams[full_name]" autocomplete="name" maxlength="60" required></label>
+    <label>Электронная почта<input type="email" name="formParams[email]" autocomplete="email" maxlength="60" required></label>
+    <label>Телефон<input type="tel" name="formParams[phone]" autocomplete="tel" maxlength="60" required></label>
+    <label class="signup-consent"><input type="checkbox" required name="pdp" value="1"><span>Я согласен <a href="https://docs.google.com/document/d/15wwUFqSvwIOiV13ktwpef_ffXDbwv2XBKtjJDGu32dY/edit?usp=drivesdk" target="_blank" rel="noopener">на обработку персональных данных</a> и ознакомлен с <a href="https://docs.google.com/document/d/1034chpYhtwyVqgJi_yY4MyHHuDobJiQsYEZ3FzzdS9Y/edit?usp=drivesdk" target="_blank" rel="noopener">политикой обработки</a>.</span></label>
+    <button class="btn" type="submit">Зарегистрироваться на оба эфира</button>
+    <input type="hidden" name="__gc__internal__form__helper">
+    <input type="hidden" name="__gc__internal__form__helper_ref">
+    <input type="hidden" name="formParams[setted_offer_id]" value="">
+    <input type="hidden" name="formParams[willCreatePaidDeal]" value="">
+    <input type="hidden" name="requestTime" value="1796658802">
+    <input type="hidden" name="requestSimpleSign" value="b77c0d4333eb45b43c7d3508ff392411">
+    <input type="hidden" name="isHtmlWidget" value="1">
+  </form>
 </dialog>
-<script>
-(() => {
-  const frame = document.querySelector('#registration iframe');
-  const url = new URL('https://getpublish.getcourse.ru/pl/lite/widget/widget?id=1696939');
-  for (const [key, value] of new URLSearchParams(location.search)) {
-    if (key.startsWith('utm_')) url.searchParams.set(key, value);
-  }
-  url.searchParams.set('loc', location.href);
-  url.searchParams.set('ref', document.referrer);
-  frame.addEventListener('load', () => { frame.dataset.loaded = '1'; });
-  frame.src = url.href;
-})();
-</script>
 <a class="skip" href="#program">Перейти к программе</a>
 <section class="hero" id="top"><div class="snowfall" aria-hidden="true"><i style="--inset:10%;--delay:-4s;--size:14px">❄︎</i><i style="--inset:64%;--delay:-13s;--size:10px">❄︎</i><i style="--inset:35%;--delay:-20s;--size:12px">❄︎</i><i style="--inset:30%;--delay:-8s;--size:12px">❄︎</i><i style="--inset:72%;--delay:-17s;--size:14px">❄︎</i><i style="--inset:8%;--delay:-1s;--size:10px">❄︎</i></div>
   <div class="wrap">
