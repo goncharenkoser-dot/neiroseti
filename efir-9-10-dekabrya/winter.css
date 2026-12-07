@@ -1,0 +1,47 @@
+:root {
+  --bg:#f8faf7; --panel:#fffefa; --panel2:#e8f1ec; --line:#cbdad2;
+  --ink:#16382f; --muted:#465e54; --accent:#21644e; --accent-ink:white;
+}
+.hero,.thanks {
+  background:radial-gradient(ellipse at 86% 12%,#fdf7e4 0%,transparent 42%),linear-gradient(125deg,#d9eae5,#f7fbf6 60%,#e0eee8);
+}
+.hero .wrap {padding-block:clamp(28px,5vw,75px)}
+.hero h1 {font-size:clamp(30px,4vw,54px);line-height:1.13}
+.hero h1 span {display:block}
+.hero h1 span + span {border-top:1px solid #aec5b8;margin-top:.25em;padding-top:.27em}
+.hero .eyebrow.dates {font-size:clamp(16px,2vw,24px)}
+.hero .photo,.hero .mphoto {box-shadow:0 12px 38px #204a3529}
+.hero .mphoto .cap b,.hero .mphoto .cap span {color:white}
+.promise,.rd-doc,.rd-card,.rd-log,.thanks .box {background:var(--panel);box-shadow:none}
+.hero .promise {background:#ffffffb8}
+.btn {background:#ae2945;box-shadow:0 5px 16px #a3264129}
+.btn:focus-visible {outline:3px solid #286754}
+.badge,.rd-seg button.is-on {background:var(--accent);color:white}
+.stick,.rd-seg {background:var(--panel2)}
+.final .box,.slogan.boxed,.answer {background:linear-gradient(125deg,#e1eee6,#fcfbf2);border-color:#9bb9a8}
+.rd-run,.rd-stat b,.rd-text .rd-new,.rd-log li.is-fixed i {color:var(--accent)}
+.nebula,.rainbow {display:none}
+#who .whoi {align-content:start;min-width:0}
+#who .av {border-radius:14px;background:#325349}
+#who .whoi b {overflow-wrap:anywhere;line-height:1.23}
+#who .whoi span {font-size:clamp(16px,1.35vw,19px)}
+.course-portfolio-grid .frame {aspect-ratio:1.2}
+.course-portfolio-grid figcaption small {letter-spacing:.07em;color:var(--accent)}
+.course-portfolio-grid figcaption span {font-size:clamp(16px,1.45vw,19px)}
+@media(min-width:861px){.course-portfolio-grid {grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:540px){.course-portfolio-grid {grid-template-columns:1fr}.course-portfolio-grid .frame {aspect-ratio:1.6}}
+.course-reviews {background:#e8f0ea;color:var(--ink)}
+.course-reviews h2 {color:var(--ink)}
+.course-reviews .eyebrow.lg,.course-reviews h2 em,.course-reviews .rzc-status {color:var(--accent)}
+#ai-at-work .cards {grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.snowfall {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snowfall i {position:absolute;left:var(--x);top:-30px;font:normal var(--size)/1 Georgia,serif;color:#598a79;animation:snowfall 3.8s var(--delay) ease-in both}
+@keyframes snowfall {from{transform:translate(0,0);opacity:0}20%{opacity:.55}to{transform:translate(24px,82vh) rotate(110deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.snowfall{display:none}}
+#who .audience-art { display: block; width: 41px; height: 41px; }
+#who .audience-art .shade { fill: #a9713c; }
+#who .audience-art .gold { fill: #edb35f; }
+#who .audience-art .paper { fill: #ffe1a7; }
+#who .audience-art .line { fill: none; stroke: #5e3d25; stroke-width: 1.8; }
+#who .audience-art .light-stroke { fill: none; stroke: #f7c67b; stroke-width: 2; }
+.hero::after {content:"";position:absolute;pointer-events:none;bottom:-2px;left:0;right:0;height:100px;background:url("assets/winter-firs.svg") left bottom/auto 100% repeat-x;opacity:.34}

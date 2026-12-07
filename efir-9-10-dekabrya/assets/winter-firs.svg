@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 100" fill="none">
+<defs><path id="fir" d="M0 0L-8 19l4-1-10 18 5-2-12 21H-2v7h4v-7h19L9 34l5 2L4 18l4 1Z"/></defs>
+<path fill="#d2e3dc" d="M0 77q80-23 160 0t160 0 160 0 160 0v23H0Z"/>
+<g fill="#80ac9c"><use href="#fir" transform="translate(22 28)"/><use href="#fir" transform="translate(56 56) scale(.6)"/><use href="#fir" transform="translate(297 59) scale(.48)"/><use href="#fir" transform="translate(510 35) scale(.83)"/><use href="#fir" transform="translate(534 50) scale(.58)"/></g>
+<path fill="#f8faf7" d="M0 86q80-12 160 0t160 0 160 0 160 0v14H0Z"/></svg>
