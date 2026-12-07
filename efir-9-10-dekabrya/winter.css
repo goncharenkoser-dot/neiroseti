@@ -60,9 +60,8 @@
 .hero .promise {background:#2b463d;border-color:#63776a}
 .hero .feel,.hero .pr {line-height:1.55}
 .hero .photo,.hero .mphoto {border:1px solid #ad9474;box-shadow:0 12px 30px #10241d5c}
-.hero .photo {border-radius:48% 48% 14px 14px}
+.hero .photo {border-radius:16px}
 .hero .photo img:first-child {object-position:center 12%}
-.hero::after {content:"";display:block;width:100%;height:clamp(165px,21vw,330px);background:#233e37 url("assets/christmas-village.jpg") center 66%/cover no-repeat;border-bottom:3px solid #d5b992}
 .hero .snowfall i {color:#fff3dd}
 .btn {background:#9e392c;color:white;box-shadow:0 5px 16px #66332430}
 .btn:focus-visible {outline:3px solid #ba7933;outline-offset:3px}
@@ -76,4 +75,17 @@
 .thanks .box {color:var(--ink)}
 .thanks .eyebrow,.thanks h1 b,.thanks .dates,.thanks .dates b {color:#ffe2b7}
 @media(min-width:861px){.hero .wrap {grid-template-columns:minmax(230px,310px) minmax(0,630px);justify-content:center;gap:clamp(32px,5vw,76px)}}
-@media(max-width:600px){.hero::after {background-size:auto 100%}.hero .pr,.whoi span {font-size:16px}.hero h1{line-height:1.18}}
+@media(max-width:600px){.hero .pr,.whoi span {font-size:16px}.hero h1{line-height:1.18}}
+
+.hero .covers {right:10px;bottom:10px}
+.host-caption {display:grid;gap:3px;margin-top:12px;color:#fff4df}
+.host-caption b {font:600 1.4rem/1.3 Literata,Georgia,serif}
+.host-caption span {font-size:1.05rem}
+.mobile-host {margin-top:20px}
+@media(min-width:861px){.hero .mobile-host{display:none}}
+#program h2,#ai-at-work h2 {font-size:clamp(32px,4vw,47px)}
+#program .dt {font-size:clamp(15px,1.4vw,18px)}
+#program .th b {font-size:clamp(32px,3.4vw,44px)}
+#program h3,#ai-at-work h3 {font-size:clamp(24px,2.1vw,30px);line-height:1.27}
+#program .sub,#program li,#ai-at-work li,#ai-skills p {font-size:clamp(19px,1.6vw,22px);line-height:1.55}
+#ai-skills {margin-top:1.25rem}
