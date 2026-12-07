@@ -33,7 +33,9 @@
 .course-reviews {background:#e8f0ea;color:var(--ink)}
 .course-reviews h2 {color:var(--ink)}
 .course-reviews .eyebrow.lg,.course-reviews h2 em,.course-reviews .rzc-status {color:var(--accent)}
-#ai-at-work .cards {grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+@media (min-width: 760px) {
+  #ai-at-work .days {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 /* Две узкие полосы в полях, за пределами контента. */
 .snowfall {position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .snowfall i {position:absolute;top:0;width:var(--size);font:normal var(--size)/1 Georgia,serif;color:#a27a36;animation:snowfall 23s linear var(--delay) infinite}
