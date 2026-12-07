@@ -135,3 +135,7 @@
 .agent-functions > div {background:#fffdf6;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .agent-functions dt {color:#182d25;font-size:clamp(20px,1.6vw,23px);font-weight:700;line-height:1.3}
 .agent-functions dd {margin:6px 0 0;color:#2d3e32;font-size:18px;line-height:1.5}
+
+.hero-outcomes {padding-inline-start:1.3em;margin:0 0 1.15em;color:var(--ink);font-size:clamp(18px,1.55vw,21px);line-height:1.45;list-style:disc}
+.hero-outcomes li + li {margin-top:.3em}
+.hero-outcomes li::marker {color:var(--accent)}
