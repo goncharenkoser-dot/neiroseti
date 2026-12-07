@@ -141,3 +141,10 @@
 .hero-outcomes {padding-inline-start:1.3em;margin:0 0 1.15em;color:var(--ink);font-size:clamp(18px,1.55vw,21px);line-height:1.45;list-style:disc}
 .hero-outcomes li + li {margin-top:.3em}
 .hero-outcomes li::marker {color:var(--accent)}
+@media(max-width:600px){
+ #registration {width:100%;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 6px);padding:18px 10px calc(12px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+ #registration .exit {width:44px;height:44px;top:8px;right:8px}
+ #registration .eyebrow {padding-right:52px}
+ #registration h2 {font-size:clamp(21px,6vw,26px);padding-right:48px}
+ #registration .direct {padding:8px 4px}
+}
