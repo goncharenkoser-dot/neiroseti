@@ -44,4 +44,36 @@
 #who .audience-art .paper { fill: #ffe1a7; }
 #who .audience-art .line { fill: none; stroke: #5e3d25; stroke-width: 1.8; }
 #who .audience-art .light-stroke { fill: none; stroke: #f7c67b; stroke-width: 2; }
-.hero::after {content:"";position:absolute;pointer-events:none;bottom:-2px;left:0;right:0;height:100px;background:url("assets/winter-firs.svg") left bottom/auto 100% repeat-x;opacity:.34}
+
+/* Рождественская витрина. Иллюстрация занимает собственную строку. */
+:root {
+  --bg:#faf6ec; --panel:#fffdf6; --panel2:#eee9dc; --line:#d5c9b3;
+  --ink:#233931; --muted:#4e594d; --accent:#804329;
+}
+.hero,.thanks {background:#233e37}
+.hero {--ink:#fff8e9;--muted:#f0e5cf;--accent:#ffd5a1;color:var(--ink)}
+.hero .wrap {padding-block:clamp(25px,3vw,48px)}
+.hero h1 {font-size:clamp(32px,3.8vw,56px);line-height:1.12;letter-spacing:-.025em}
+.hero h1 span + span {border-color:#9c8b68}
+.hero .eyebrow.dates {color:#ffe0b6;font-size:clamp(16px,1.35vw,22px);line-height:1.45}
+.hero .badge {color:#402e20;background:#f4dfbd}
+.hero .promise {background:#2b463d;border-color:#63776a}
+.hero .feel,.hero .pr {line-height:1.55}
+.hero .photo,.hero .mphoto {border:1px solid #ad9474;box-shadow:0 12px 30px #10241d5c}
+.hero .photo {border-radius:48% 48% 14px 14px}
+.hero .photo img:first-child {object-position:center 12%}
+.hero::after {content:"";display:block;width:100%;height:clamp(165px,21vw,330px);background:#233e37 url("assets/christmas-village.jpg") center 66%/cover no-repeat;border-bottom:3px solid #d5b992}
+.hero .snowfall i {color:#fff3dd}
+.btn {background:#9e392c;color:white;box-shadow:0 5px 16px #66332430}
+.btn:focus-visible {outline:3px solid #ba7933;outline-offset:3px}
+#project-agents,#who {background:#efeadd}
+#program,.course-reviews {background:#e8ede3}
+.course-portfolio-grid .frame {border:1px solid #b2a183}
+#who .whoi {border-top:3px solid #ad8050}
+#who .av {background:#344f42}
+.slogan.boxed,.final .box {background:#244137;color:#fffaec;--ink:#fff8ea;--accent:#ffdaaa;--muted:#efe5d2;border-color:#988260}
+.thanks {color:#fff8ed}
+.thanks .box {color:var(--ink)}
+.thanks .eyebrow,.thanks h1 b,.thanks .dates,.thanks .dates b {color:#ffe2b7}
+@media(min-width:861px){.hero .wrap {grid-template-columns:minmax(230px,310px) minmax(0,630px);justify-content:center;gap:clamp(32px,5vw,76px)}}
+@media(max-width:600px){.hero::after {background-size:auto 100%}.hero .pr,.whoi span {font-size:16px}.hero h1{line-height:1.18}}
