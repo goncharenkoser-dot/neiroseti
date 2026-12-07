@@ -74,7 +74,7 @@
 .thanks {color:#fff8ed}
 .thanks .box {color:var(--ink)}
 .thanks .eyebrow,.thanks h1 b,.thanks .dates,.thanks .dates b {color:#ffe2b7}
-@media(min-width:861px){.hero .wrap {grid-template-columns:minmax(230px,310px) minmax(0,630px);justify-content:center;gap:clamp(32px,5vw,76px)}}
+@media(min-width:861px){.hero .wrap {grid-template-columns:minmax(276px,372px) minmax(0,630px);justify-content:center;gap:clamp(32px,5vw,76px)}}
 @media(max-width:600px){.hero .pr,.whoi span {font-size:16px}.hero h1{line-height:1.18}}
 
 .hero .covers {right:10px;bottom:10px}
@@ -89,3 +89,31 @@
 #program h3,#ai-at-work h3 {font-size:clamp(24px,2.1vw,30px);line-height:1.27}
 #program .sub,#program li,#ai-at-work li,#ai-skills p {font-size:clamp(19px,1.6vw,22px);line-height:1.55}
 #ai-skills {margin-top:1.25rem}
+
+/* Цвета печатной открытки и свободные поля для ботанического орнамента. */
+:root {--bg:#fcf7e9;--panel:#fffdf6;--panel2:#f0e8d8;--line:#d6c6a9;--ink:#203e34;--muted:#46594c;--accent:#873744}
+.hero,.thanks {background:#faf1dc;color:var(--ink)}
+.hero {--ink:#233d32;--muted:#465748;--accent:#873744;border-block:4px double #b6a075}
+.hero .wrap {padding-block:clamp(38px,4vw,70px)}
+.hero h1 {color:#264c3b}
+.hero .eyebrow.dates,.thanks .eyebrow,.thanks h1 b,.thanks .dates,.thanks .dates b {color:#773543}
+.hero .badge {color:#fef9eb;background:#315642}
+.hero .promise {background:#fffaf0;border-color:#c8b994}
+.hero .host-caption {color:#304a3c}
+.hero .photo {outline:1px solid #bba67e;outline-offset:3px;box-shadow:0 6px 18px #50452924}
+.hero .snowfall i {color:#9e8251}
+.card-corners {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.card-corners::before,.card-corners::after {content:"";position:absolute;width:clamp(96px,15vw,265px);aspect-ratio:4/3;background:url("assets/holiday-botanical.webp") left top/contain no-repeat;top:0;left:0}
+.card-corners::after {left:auto;top:auto;bottom:0;right:0;transform:rotate(180deg)}
+.btn {background:#923a48}
+#who,#project-agents {background:#f3ecdb}
+#program,.course-reviews {background:#e8eee1}
+#who .whoi {border-top:3px double #b9a072}
+#who .av {background:#315642}
+#program .day {border-top:4px double #9c755a}
+@media(min-width:861px) and (max-width:1180px){.card-corners::before,.card-corners::after{width:85px}}
+@media(max-width:860px){
+ .hero .mobile-host .photo > img {transform:scale(1.2);transform-origin:50% 20%}
+ .card-corners::before {left:auto;right:0;transform:scaleX(-1);width:80px}
+ .card-corners::after {display:none}
+}
