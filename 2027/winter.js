@@ -30,3 +30,9 @@ form.onsubmit=async e=>{
   desktop.addEventListener('change', placeGift);
   placeGift();
 }
+
+const phoneField=form.elements.phone;
+phoneField.addEventListener('input',()=>{
+ const value=phoneField.value.trim(),digits=value.replace(/\D/g,'');
+ phoneField.setCustomValidity(/^\+?[0-9 ()-]+$/.test(value)&&digits.length>=7&&digits.length<=15?'':'Введите номер телефона от 7 до 15 цифр.');
+});
