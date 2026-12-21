@@ -233,3 +233,19 @@ body :is(.rd-card,.day,.card,.draw,.promise,.gcard,.whoi,.pain,.nobox,.answer,.a
 .hero .hero-copy .cta{width:100%;max-width:none;display:block}
 .hero .hero-copy #heroBtn{display:flex;justify-content:center;align-items:center;max-width:none;width:100%;height:129px;font-size:clamp(22px,2vw,28px);padding:0 8px}
 @media(max-width:860px){.hero .hero-copy #heroBtn{height:calc(68px + clamp(38.4px,10.92vw,45.6px));font-size:clamp(19px,5vw,24px)}}
+
+/* Keep the event details in their own rows above the portrait. */
+@media(min-width:861px){
+ .hero .wrap{row-gap:0;grid-template-columns:minmax(0,35.5%) minmax(0,1fr)}
+ .hero .wrap>.hero-copy{display:contents}
+ .hero .badge{grid-area:1/2;justify-self:start}
+ .hero .eyebrow.dates{grid-area:2/1/3/3;justify-self:end;margin:10px min(6vw,74px) 18px 0;max-width:100%;white-space:normal}
+ .hero .wrap>.side{grid-area:3/1/6/2;margin:0}
+ .hero h1{grid-area:3/2;margin-top:0}
+ .hero .feel{grid-area:4/2}
+ .hero .cta{grid-area:5/2}
+ .hero .wrap>.draw{grid-area:6/1;margin-top:20px}
+ .hero .wrap>.promise{grid-area:6/2;margin-top:20px}
+}
+@media(min-width:861px) and (max-width:1100px){.hero .wrap{column-gap:32px}}
+#snow{mask-image:linear-gradient(to right,black,transparent max(12px,50% - 550px),transparent min(100% - 12px,50% + 550px),black)}
