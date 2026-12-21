@@ -11,7 +11,7 @@ form.onsubmit=async e=>{
  btn.disabled=true;status.textContent='Регистрируем вас…';
  try{let r=await fetch(form.action,{method:'POST',body:new URLSearchParams(new FormData(form)),signal:AbortSignal.timeout(20000)});
  if(!r.ok||!(await r.json()).ok)throw Error();
- form.style.display='none';document.querySelector('#gifts').hidden=false;document.querySelector('#modalTitle').textContent='До встречи!';
+ window.location.assign('thanks.html');
  }catch{status.textContent='Регистрацию подтвердить не удалось. Проверьте адрес и попробуйте ещё раз.'}finally{btn.disabled=false}
 }
 
