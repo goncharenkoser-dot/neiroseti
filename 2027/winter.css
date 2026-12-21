@@ -221,3 +221,4 @@ body :is(.rd-card,.day,.card,.draw,.promise,.gcard,.whoi,.pain,.nobox,.answer,.a
  #who .whoi .av{width:42px;height:42px;grid-row:1}
  #who .whoi span{grid-column:1/-1}
 }
+#host .box > div > .eyebrow + p{font-size:2em;line-height:1.24;text-wrap:balance;overflow-wrap:anywhere}
