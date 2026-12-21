@@ -222,3 +222,11 @@ body :is(.rd-card,.day,.card,.draw,.promise,.gcard,.whoi,.pain,.nobox,.answer,.a
  #who .whoi span{grid-column:1/-1}
 }
 #host .box > div > .eyebrow + p{font-size:2em;line-height:1.24;text-wrap:balance;overflow-wrap:anywhere}
+.hero .feel{order:0;font-family:"IBM Plex Sans",Arial,sans-serif;font-weight:400;font-size:clamp(17px,1.55vw,21px);line-height:1.43}
+.hero .dream-question{display:block;margin-bottom:5px}
+.hero .cta{margin-top:20px}
+.hero .cta-note{color:var(--muted);font:400 16px/1.4 "IBM Plex Sans",Arial,sans-serif;max-width:48ch;margin-top:11px}
+.hero #heroBtn{width:100%}
+@media(min-width:861px){.hero .wrap>.side{margin-top:62px}.hero .photo{aspect-ratio:4/5}}
+@media(max-width:860px){.hero .cta-note{font-size:15px;text-align:center;margin-inline:auto}.hero .feel{margin-top:12px}}
+@media(max-height:680px) and (max-width:860px){.hero .feel{order:1}.hero .cta{margin-top:12px}}
