@@ -979,13 +979,7 @@
     <div class="eyebrow">23 и 24 декабря · 19:00 МСК</div>
     <h2 id="modalTitle">Займите место на посиделках</h2>
     <p>Бесплатно. Одна регистрация на оба вечера. После регистрации выберите чат в Telegram или MAX, чтобы забрать два гайда.</p>
-    <form id="signup" action="https://analytics.getpublish-pb.ru/ai-2027/register" method="post">
-<input type="text" name="name" required maxlength="100" autocomplete="name" aria-label="Имя и фамилия" placeholder="Иван Иванов" pattern="[^&lt;&gt;]*[^ &lt;&gt;][^&lt;&gt;]*">
-<input type="email" name="email" required maxlength="150" autocomplete="email" aria-label="Электронная почта" placeholder="IvanIvanov@gmail.com">
-<input type="tel" name="phone" required maxlength="32" autocomplete="tel" aria-label="Телефон" placeholder="+79990000000" title="Введите номер телефона от 7 до 15 цифр">
-<input type="text" hidden name="website" tabindex="-1" autocomplete="off">
-<button type="submit" class="btn">Зарегистрироваться на посиделки</button>    <label class="signup-consent"><input type="checkbox" required name="pdp" value="1"><span>Я согласен <a href="https://docs.google.com/document/d/15wwUFqSvwIOiV13ktwpef_ffXDbwv2XBKtjJDGu32dY/edit?usp=drivesdk" target="_blank" rel="noopener">на обработку персональных данных</a> и ознакомлен с <a href="https://docs.google.com/document/d/1034chpYhtwyVqgJi_yY4MyHHuDobJiQsYEZ3FzzdS9Y/edit?usp=drivesdk" target="_blank" rel="noopener">политикой обработки</a>.</span></label>
-<p role="status"></p></form>
+    <div class="gc-embed"><script id="02c63e6c43f0ec639b9d865f5fe5db7ed0244819" src="https://getpublish.getcourse.ru/pl/lite/widget/script?id=1705734"></script></div>
 <div id="gifts" hidden><p>Вы зарегистрированы на 23 и 24 декабря. До встречи в 19:00 МСК!</p>
 <a href="thanks.html">Перейти к чатам и забрать гайды</a></div>
   </div>
@@ -1026,5 +1020,28 @@
   if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!ranOnce){io.disconnect();setTimeout(function(){if(!ranOnce)run()},700)}})},{threshold:0.6});io.observe(doc)}
 })();
 </script>
-<script src="winter.js?v=1221d"></script></body>
+<script>
+const snow=document.createElement('div');snow.id='snow';snow.setAttribute('aria-hidden','true');document.body.append(snow);
+for(let i=0;i<Math.min(40,innerWidth/42);i++){
+ const arms=Array.from({length:6},(_,j)=>'<path transform="rotate('+j*60+' 12 12)" d="M12 12V1M9 4l3 3 3-3M8 10l4-2 4 2"/>').join('');
+ snow.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.65" stroke-linecap="round" style="left:'+Math.random()*99+'%;width:'+(8+Math.random()*10)+'px;opacity:'+(.36+Math.random()*.5)+';animation-duration:'+(14+Math.random()*15)+'s;animation-delay:-'+Math.random()*32+'s">'+arms+'</svg>');
+}
+document.querySelector('.hero').insertAdjacentHTML('afterbegin','<i class="bauble" aria-hidden="true"></i><i class="bauble gold" aria-hidden="true"></i>');
+{
+  const gift = document.querySelector('.hero .draw');
+  const side = document.querySelector('.hero .side');
+  const cta = document.querySelector('.hero .cta');
+  const guides = document.querySelector('.hero .promise');
+  const copy = cta.parentElement;
+  copy.classList.add('hero-copy');
+  const desktop = matchMedia('(min-width:861px)');
+  function placeGift() {
+    if (desktop.matches) side.parentElement.append(gift, guides);
+    else cta.after(gift, guides);
+  }
+  desktop.addEventListener('change', placeGift);
+  placeGift();
+}
+
+</script></body>
 </html>
